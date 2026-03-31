@@ -1,0 +1,68 @@
+<div class="page-wrapper">
+    <%- include('partials/head') %>
+    <%- include('partials/nav') %>
+    
+    <main class="content">
+    
+      <section class="parchment-card">
+        <h1>Search Results for "<%= query %>"</h1>
+      </section>
+    
+      <section class="parchment-card">
+        <h2>Characters</h2>
+        <% if (matchedCharacters.length) { %>
+          <ul class="list-grid">
+            <% matchedCharacters.forEach(c => {
+                 const id = c.url.split('/').pop();
+            %>
+              <li class="list-item">
+                <h3><a href="/characters/<%= id %>"><%= c.name || c.aliases[0] %></a></h3>
+                <p><strong>Culture:</strong> <%= c.culture || 'Unknown' %></p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p>No characters found.</p>
+        <% } %>
+      </section>
+    
+      <section class="parchment-card">
+        <h2>Houses</h2>
+        <% if (matchedHouses.length) { %>
+          <ul class="list-grid">
+            <% matchedHouses.forEach(h => {
+                 const id = h.url.split('/').pop();
+            %>
+              <li class="list-item">
+                <h3><a href="/houses/<%= id %>"><%= h.name %></a></h3>
+                <p><strong>Region:</strong> <%= h.region || 'Unknown' %></p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p>No houses found.</p>
+        <% } %>
+      </section>
+    
+      <section class="parchment-card">
+        <h2>Books</h2>
+        <% if (matchedBooks.length) { %>
+          <ul class="list-grid">
+            <% matchedBooks.forEach(b => {
+                 const id = b.url.split('/').pop();
+            %>
+              <li class="list-item">
+                <h3><a href="/books/<%= id %>"><%= b.name %></a></h3>
+                <p><strong>Author:</strong> <%= b.authors.join(', ') %></p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p>No books found.</p>
+        <% } %>
+      </section>
+    
+    </main>
+    
+    <%- include('partials/footer') %>
+</div>

@@ -1,0 +1,25 @@
+<div class="page-wrapper">
+    <%- include('partials/head') %>
+    <%- include('partials/nav') %>
+    
+    <main class="content">
+      <section class="parchment-card">
+        <h1>Chronicles of Ice and Fire</h1>
+    
+        <ul class="list-grid">
+          <% books.forEach(book => {
+               const id = book.url.split('/').pop();
+          %>
+            <li class="list-item">
+              <h3><a href="/books/<%= id %>"><%= book.name %></a></h3>
+              <p><strong>Author:</strong> <%= book.authors.join(', ') %></p>
+              <p><strong>Pages:</strong> <%= book.numberOfPages %></p>
+              <p><strong>Released:</strong> <%= new Date(book.released).toDateString() %></p>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+    </main>
+    
+    <%- include('partials/footer') %>
+</div>

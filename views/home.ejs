@@ -1,0 +1,36 @@
+<div class="page-wrapper">
+    <%- include('partials/head') %>
+    <%- include('partials/nav') %>
+    
+    <main class="content">
+      <section class="parchment-card">
+        <h1>Welcome to the Candlelit Library of Westeros</h1>
+        <p class="subtitle">
+          A quiet hall of parchment, ink, and whispered oaths.
+        </p>
+    
+        <p class="subtitle">A visitor arrives: <strong><%= randomName %></strong></p>
+    
+    
+      </section>
+    
+      <section class="parchment-card">
+        <h2>Featured Tomes</h2>
+        <% if (books && books.length) { %>
+          <ul class="list-grid">
+            <% books.forEach(book => { %>
+              <li class="list-item">
+                <h3><a href="/books/<%= book.url.split('/').pop() %>"><%= book.name %></a></h3>
+                <p><strong>Author:</strong> <%= book.authors.join(', ') %></p>
+                <p><strong>Released:</strong> <%= new Date(book.released).toDateString() %></p>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p>No books could be fetched from the Citadel right now.</p>
+        <% } %>
+      </section>
+    </main>
+    
+    <%- include('partials/footer') %>
+</div>

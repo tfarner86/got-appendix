@@ -1,0 +1,18 @@
+<div class="page-wrapper">
+    <%- include('partials/head') %>
+    <%- include('partials/nav') %>
+    
+    <main class="content">
+      <section class="parchment-card">
+        <h1><%= house.name || 'Unknown House' %></h1>
+    
+        <p><strong>Region:</strong> <%= house.region || 'Unknown' %></p>
+        <p><strong>Words:</strong> <%= house.words || 'None recorded' %></p>
+        <p><strong>Coat of Arms:</strong> <%= house.coatOfArms || 'Not described' %></p>
+        <p><strong>Founded:</strong> <%= house.founded || 'Unknown' %></p>
+        <p><strong>Seats:</strong> <%= (house.seats || []).filter(s => s).join(', ') || 'Unknown' %></p>
+      </section>
+    </main>
+    
+    <%- include('partials/footer') %>
+</div>

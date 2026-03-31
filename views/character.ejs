@@ -1,0 +1,43 @@
+<div class="page-wrapper">
+    <%- include('partials/head') %>
+    <%- include('partials/nav') %>
+    
+    <main class="content">
+      <section class="parchment-card">
+        <h1><%= character.name || character.aliases[0] || 'Unknown Character' %></h1>
+    
+        <p><strong>Gender:</strong> <%= character.gender || 'Unknown' %></p>
+        <p><strong>Culture:</strong> <%= character.culture || 'Unknown' %></p>
+        <p><strong>Born:</strong> <%= character.born || 'Unknown' %></p>
+        <p><strong>Died:</strong> <%= character.died || 'Unknown' %></p>
+    
+        <% if (character.titles && character.titles.length) { %>
+          <p><strong>Titles:</strong> <%= character.titles.filter(t => t).join(', ') || 'None' %></p>
+        <% } %>
+    
+        <% if (character.aliases && character.aliases.length) { %>
+          <p><strong>Aliases:</strong> <%= character.aliases.filter(a => a).join(', ') || 'None' %></p>
+        <% } %>
+    
+        <% if (houses && houses.length) { %>
+          <h2>Allegiances</h2>
+          <ul>
+            <% houses.forEach(h => { %>
+              <li><a href="/houses/<%= h.url.split('/').pop() %>"><%= h.name %></a></li>
+            <% }) %>
+          </ul>
+        <% } %>
+    
+        <% if (character.tvSeries && character.tvSeries.length) { %>
+          <h2>TV Series Appearances</h2>
+          <ul>
+            <% character.tvSeries.forEach(s => { if (s) { %>
+              <li><%= s %></li>
+            <% } }) %>
+          </ul>
+        <% } %>
+      </section>
+    </main>
+    
+    <%- include('partials/footer') %>
+</div>

@@ -1,0 +1,37 @@
+<div class="page-wrapper">
+    <%- include('partials/head') %>
+    <%- include('partials/nav') %>
+    
+    <main class="content">
+      <section class="parchment-card">
+        <h1>Characters of Westeros</h1>
+        <p>Faces in the fire, names in the dark.</p>
+    
+        <ul class="list-grid">
+          <% characters.forEach((char, index) => {
+               const id = char.url.split('/').pop();
+          %>
+            <li class="list-item">
+              <h3>
+                <a href="/characters/<%= id %>">
+                  <%= char.name || char.aliases[0] || 'Unknown' %>
+                </a>
+              </h3>
+              <p><strong>Culture:</strong> <%= char.culture || 'Unknown' %></p>
+              <p><strong>Born:</strong> <%= char.born || 'Unknown' %></p>
+            </li>
+          <% }) %>
+        </ul>
+    
+        <div class="pagination">
+          <% if (page > 1) { %>
+            <a href="/characters?page=<%= page - 1 %>">&laquo; Previous</a>
+          <% } %>
+          <span>Page <%= page %></span>
+          <a href="/characters?page=<%= page + 1 %>">Next &raquo;</a>
+        </div>
+      </section>
+    </main>
+    
+    <%- include('partials/footer') %>
+</div>

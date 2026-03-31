@@ -1,0 +1,32 @@
+<div class="page-wrapper">
+    <%- include('partials/head') %>
+    <%- include('partials/nav') %>
+    
+    <main class="content">
+      <section class="parchment-card">
+        <h1>Great Houses of Westeros</h1>
+    
+        <ul class="list-grid">
+          <% houses.forEach(house => {
+               const id = house.url.split('/').pop();
+          %>
+            <li class="list-item">
+              <h3><a href="/houses/<%= id %>"><%= house.name || 'Unknown House' %></a></h3>
+              <p><strong>Region:</strong> <%= house.region || 'Unknown' %></p>
+              <p><strong>Words:</strong> <%= house.words || 'None recorded' %></p>
+            </li>
+          <% }) %>
+        </ul>
+    
+        <div class="pagination">
+          <% if (page > 1) { %>
+            <a href="/houses?page=<%= page - 1 %>">&laquo; Previous</a>
+          <% } %>
+          <span>Page <%= page %></span>
+          <a href="/houses?page=<%= page + 1 %>">Next &raquo;</a>
+        </div>
+      </section>
+    </main>
+    
+    <%- include('partials/footer') %>
+</div>
